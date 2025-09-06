@@ -1,0 +1,102 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Successful Shirt Checkout",
+      "description": "A user successfully adds a shirt to their cart and completes the checkout process.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_7hz2t19t5c_e&adgrpid=155259815513&hvpone=&hvptwo=&hvadid=674842289437&hvpos=&hvnetw=g&hvrand=13720526301031377898&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9062008&hvtargid=kwd-10573980&hydadcr=14453_2316415&gad_source=1",
+          "data": null,
+          "description": "Navigate to Amazon India homepage"
+        },
+        {
+          "action": "fill",
+          "target": "#twotabsearchtextbox",
+          "data": "shirt",
+          "description": "Search for 'shirt'"
+        },
+        {
+          "action": "click",
+          "target": "[aria-label='Search']",
+          "data": null,
+          "description": "Click the search button"
+        },
+        {
+          "action": "click",
+          "target": ".s-image",
+          "data": null,
+          "description": "Select a shirt from the search results"
+        },
+        {
+          "action": "click",
+          "target": "#add-to-cart-button",
+          "data": null,
+          "description": "Add shirt to cart"
+        },
+        {
+          "action": "click",
+          "target": "#nav-cart",
+          "data": null,
+          "description": "Go to cart"
+        },
+        {
+          "action": "click",
+          "target": "Proceed to checkout button",
+          "data": null,
+          "description": "Proceed to checkout"
+        },
+        {
+          "action": "expect",
+          "target": "Order Summary",
+          "data": null,
+          "description": "Verify that the order summary page is displayed"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Checkout with Existing Account",
+      "description": "A user logs in with an existing account before checking out a shirt.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_7hz2t19t5c_e&adgrpid=155259815513&hvpone=&hvptwo=&hvadid=674842289437&hvpos=&hvnetw=g&hvrand=13720526301031377898&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9062008&hvtargid=kwd-10573980&hydadcr=14453_2316415&gad_source=1",
+          "data": null,
+          "description": "Navigate to Amazon India homepage"
+        },
+        {
+          "action": "click",
+          "target": "#nav-link-accountList",
+          "data": null,
+          "description": "Click on account and lists"
+        },
+        {
+          "action": "fill",
+          "target": "#ap_email",
+          "data": "testuser",
+          "description": "Enter username"
+        },
+        {
+          "action": "fill",
+          "target": "#ap_password",
+          "data": "123",
+          "description": "Enter password"
+        },
+        {
+          "action": "click",
+          "target": "#signInSubmit",
+          "data": null,
+          "description": "Click Sign in"
+        },
+        {
+          "action": "expect",
+          "target": "#nav-cart",
+          "data": null,
+          "description": "Verify that the user is logged in and the cart is accessible."
+        }
+      ]
+    }
+  ]
+}

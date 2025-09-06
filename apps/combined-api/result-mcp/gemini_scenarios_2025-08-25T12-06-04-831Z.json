@@ -1,0 +1,66 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Search for Laptops - Basic Search",
+      "description": "Verify basic search functionality by searching for 'laptop' and checking for results.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_7hz2t19t5c_e&adgrpid=155259815513&hvpone=&hvptwo=&hvadid=674842289437&hvpos=&hvnetw=g&hvrand=13720526301031377898&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9062008&hvtargid=kwd-10573980&hydadcr=14453_2316415&gad_source=1",
+          "data": null,
+          "description": "Navigate to the Amazon India homepage"
+        },
+        {
+          "action": "fill",
+          "target": "#twotabsearchtextbox",
+          "data": "laptop",
+          "description": "Enter 'laptop' in the search box"
+        },
+        {
+          "action": "click",
+          "target": "#nav-search-submit-button",
+          "data": null,
+          "description": "Click the search button"
+        },
+        {
+          "action": "expect",
+          "target": ".s-result-item",
+          "data": null,
+          "description": "Verify that search results are displayed (check for at least one result)"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Search for Laptops - Specific Brand",
+      "description": "Verify search functionality by searching for a specific brand of laptop (e.g., 'HP laptop')",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_7hz2t19t5c_e&adgrpid=155259815513&hvpone=&hvptwo=&hvadid=674842289437&hvpos=&hvnetw=g&hvrand=13720526301031377898&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9062008&hvtargid=kwd-10573980&hydadcr=14453_2316415&gad_source=1",
+          "data": null,
+          "description": "Navigate to the Amazon India homepage"
+        },
+        {
+          "action": "fill",
+          "target": "#twotabsearchtextbox",
+          "data": "HP laptop",
+          "description": "Enter 'HP laptop' in the search box"
+        },
+        {
+          "action": "click",
+          "target": "#nav-search-submit-button",
+          "data": null,
+          "description": "Click the search button"
+        },
+        {
+          "action": "expect",
+          "target": ".s-result-item:contains('HP')",
+          "data": null,
+          "description": "Verify that search results contain 'HP' (check for at least one result with HP in the title or description)"
+        }
+      ]
+    }
+  ]
+}

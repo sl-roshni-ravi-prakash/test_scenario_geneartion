@@ -1,0 +1,121 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Successful Login",
+      "description": "Verify a successful login with valid credentials.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the website"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='username']",
+          "data": "testuser",
+          "description": "Enter username in the username field"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "data": "testpass",
+          "description": "Enter password in the password field"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click on the submit button"
+        },
+        {
+          "action": "expect",
+          "target": ".welcome-message",
+          "data": null,
+          "description": "Verify that a welcome message is displayed after successful login"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Unsuccessful Login",
+      "description": "Verify an unsuccessful login with invalid credentials.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the website"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='username']",
+          "data": "wronguser",
+          "description": "Enter an incorrect username"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "data": "wrongpass",
+          "description": "Enter an incorrect password"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click on the submit button"
+        },
+        {
+          "action": "expect",
+          "target": ".error-message",
+          "data": null,
+          "description": "Verify that an error message is displayed"
+        }
+      ]
+    },
+    {
+      "id": "scenario_3",
+      "name": "Navigation to a specific page",
+      "description": "Verify navigation to a different page after successful login.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the website"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='username']",
+          "data": "testuser",
+          "description": "Enter username"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "data": "testpass",
+          "description": "Enter password"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click submit"
+        },
+        {
+          "action": "click",
+          "target": "a[href='/profile']",
+          "data": null,
+          "description": "Click on profile link"
+        },
+        {
+          "action": "expect",
+          "target": "#profile-content",
+          "data": null,
+          "description": "Verify that profile content is displayed"
+        }
+      ]
+    }
+  ]
+}

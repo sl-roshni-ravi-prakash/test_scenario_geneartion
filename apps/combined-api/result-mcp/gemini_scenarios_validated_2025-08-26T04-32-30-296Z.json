@@ -1,0 +1,61 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Verify page load and content",
+      "description": "Check if the target URL loads correctly and displays expected HTML content.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the target URL"
+        },
+        {
+          "action": "expect",
+          "target": "html",
+          "data": null,
+          "description": "Verify that HTML content is loaded"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Verify page title",
+      "description": "Check if the page title is as expected.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the target URL"
+        },
+        {
+          "action": "expect",
+          "target": "title",
+          "data": "HTTPBin",
+          "description": "Verify that the page title is 'HTTPBin'"
+        }
+      ]
+    },
+    {
+      "id": "scenario_3",
+      "name": "Verify specific element presence",
+      "description": "Check for the presence of a specific HTML element on the page.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the target URL"
+        },
+        {
+          "action": "expect",
+          "target": "p",
+          "data": null,
+          "description": "Verify that a paragraph element (<p>) is present"
+        }
+      ]
+    }
+  ]
+}

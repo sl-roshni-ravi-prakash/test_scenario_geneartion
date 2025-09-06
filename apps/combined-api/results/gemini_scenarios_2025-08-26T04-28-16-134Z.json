@@ -1,0 +1,115 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Successful Login",
+      "description": "Verify a user can successfully log in with correct credentials.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://auth.au.ansarada.com/u/login/identifier?state=hKFo2SBhNG1jNWRremYtYXc5V01vT0FPa1lPUHRrU0NzS1AwRqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIHVWam42Q3l4MFhTZzdDaDFOOVZrMUl2TTkyYVBCUU1Zo2NpZNkgQnFjVm5KZzA0WlV5eEYwaDNTS1B6ak83dGE3ek82WVI",
+          "data": null,
+          "description": "Navigate to the Ansarada login page"
+        },
+        {
+          "action": "fill",
+          "target": "input",
+          "data": "uthra.kowshik@gmail.com",
+          "description": "Enter the correct username"
+        },
+        {
+          "action": "fill",
+          "target": "input",
+          "data": "password123!",
+          "description": "Enter the correct password"
+        },
+        {
+          "action": "click",
+          "target": "button,link,div:visible",
+          "data": null,
+          "description": "Click the login button"
+        },
+        {
+          "action": "expect",
+          "target": "body",
+          "data": "contains 'Welcome'",
+          "description": "Verify successful login by checking for a welcome message (or any element present after successful authentication)"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Incorrect Password",
+      "description": "Verify that an incorrect password prevents login.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://auth.au.ansarada.com/u/login/identifier?state=hKFo2SBhNG1jNWRremYtYXc5V01vT0FPa1lPUHRrU0NzS1AwRqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIHVWam42Q3l4MFhTZzdDaDFOOVZrMUl2TTkyYVBCUU1Zo2NpZNkgQnFjVm5KZzA0WlV5eEYwaDNTS1B6ak83dGE3ek82WVI",
+          "data": null,
+          "description": "Navigate to the Ansarada login page"
+        },
+        {
+          "action": "fill",
+          "target": "input",
+          "data": "uthra.kowshik@gmail.com",
+          "description": "Enter the correct username"
+        },
+        {
+          "action": "fill",
+          "target": "input",
+          "data": "wrongpassword",
+          "description": "Enter an incorrect password"
+        },
+        {
+          "action": "click",
+          "target": "button,link,div:visible",
+          "data": null,
+          "description": "Click the login button"
+        },
+        {
+          "action": "expect",
+          "target": ".error-message",
+          "data": null,
+          "description": "Verify an error message is displayed indicating incorrect credentials"
+        }
+      ]
+    },
+    {
+      "id": "scenario_3",
+      "name": "Empty Username Field",
+      "description": "Verify that login fails with an empty username field.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://auth.au.ansarada.com/u/login/identifier?state=hKFo2SBhNG1jNWRremYtYXc5V01vT0FPa1lPUHRrU0NzS1AwRqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIHVWam42Q3l4MFhTZzdDaDFOOVZrMUl2TTkyYVBCUU1Zo2NpZNkgQnFjVm5KZzA0WlV5eEYwaDNTS1B6ak83dGE3ek82WVI",
+          "data": null,
+          "description": "Navigate to the Ansarada login page"
+        },
+        {
+          "action": "fill",
+          "target": "input",
+          "data": "",
+          "description": "Leave the username field empty"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "data": "password123!",
+          "description": "Enter a password"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click the login button"
+        },
+        {
+          "action": "expect",
+          "target": ".error-message",
+          "data": null,
+          "description": "Verify an error message is displayed (related to empty username)"
+        }
+      ]
+    }
+  ]
+}

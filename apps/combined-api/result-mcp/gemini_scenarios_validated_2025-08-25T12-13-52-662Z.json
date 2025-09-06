@@ -1,0 +1,97 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Successful Search with Exact Match",
+      "description": "Verify that a search for an existing product returns the correct results.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the website homepage"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='search']",
+          "data": "testproduct",
+          "description": "Enter 'testproduct' in the search field"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click the search button"
+        },
+        {
+          "action": "expect",
+          "target": ".product-item:contains('testproduct')",
+          "data": null,
+          "description": "Verify that at least one product with 'testproduct' in its name is displayed"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Search with No Results",
+      "description": "Verify that a search with no matches returns an appropriate message.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the website homepage"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='search']",
+          "data": "nonexistentproduct",
+          "description": "Enter 'nonexistentproduct' in the search field"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click the search button"
+        },
+        {
+          "action": "expect",
+          "target": ".no-results-message",
+          "data": null,
+          "description": "Verify that a 'no results' message is displayed"
+        }
+      ]
+    },
+    {
+      "id": "scenario_3",
+      "name": "Partial Match Search",
+      "description": "Verify that a search with a partial match returns relevant results.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the website homepage"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='search']",
+          "data": "test",
+          "description": "Enter 'test' in the search field (partial match)"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click the search button"
+        },
+        {
+          "action": "expect",
+          "target": ".product-item",
+          "data": null,
+          "description": "Verify that some product results are displayed (at least one)"
+        }
+      ]
+    }
+  ]
+}

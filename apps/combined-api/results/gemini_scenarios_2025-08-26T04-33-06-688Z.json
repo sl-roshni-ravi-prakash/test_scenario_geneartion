@@ -1,0 +1,61 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Verify page load and content",
+      "description": "This scenario checks if the target URL loads correctly and displays expected HTML content.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the target URL"
+        },
+        {
+          "action": "expect",
+          "target": "html",
+          "data": null,
+          "description": "Verify that HTML content is loaded."
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Verify specific HTML element presence",
+      "description": "This scenario verifies the presence of a specific HTML element on the page.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the target URL"
+        },
+        {
+          "action": "expect",
+          "target": "p",
+          "data": null,
+          "description": "Verify that a paragraph element is present on the page."
+        }
+      ]
+    },
+    {
+      "id": "scenario_3",
+      "name": "Verify that page title contains 'HTTPBin'",
+      "description": "This scenario checks if the page title contains the expected text.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the target URL"
+        },
+        {
+          "action": "expect",
+          "target": "title:contains('HTTPBin')",
+          "data": null,
+          "description": "Verify that the page title contains 'HTTPBin'"
+        }
+      ]
+    }
+  ]
+}

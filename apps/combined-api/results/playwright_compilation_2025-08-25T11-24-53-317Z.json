@@ -1,0 +1,61 @@
+{
+  "runId": "run_1756121093317",
+  "ir": {
+    "suiteId": "suite_scenario_1",
+    "cases": [
+      {
+        "id": "case_scenario_1",
+        "name": "Successful Shirt Checkout",
+        "steps": [
+          {
+            "type": "goto",
+            "url": "https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_7hz2t19t5c_e&adgrpid=155259815513&hvpone=&hvptwo=&hvadid=674842289437&hvpos=&hvnetw=g&hvrand=13720526301031377898&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9062008&hvtargid=kwd-10573980&hydadcr=14453_2316415&gad_source=1",
+            "value": null
+          },
+          {
+            "type": "fill",
+            "selector": "#twotabsearchtextbox",
+            "value": "shirt"
+          },
+          {
+            "type": "click",
+            "selector": "[aria-label='Search']",
+            "value": null
+          },
+          {
+            "type": "click",
+            "selector": ".s-image",
+            "value": null
+          },
+          {
+            "type": "click",
+            "selector": "#add-to-cart-button",
+            "value": null
+          },
+          {
+            "type": "click",
+            "selector": "#nav-cart",
+            "value": null
+          },
+          {
+            "type": "click",
+            "selector": "Proceed to checkout button",
+            "value": null
+          },
+          {
+            "type": "expect",
+            "selector": "Order Summary",
+            "value": null
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "testFileName": "Successful_Shirt_Checkout.spec.ts",
+    "pageObjects": [
+      "pages/AmazonPage.ts"
+    ],
+    "ts": "import { test, expect } from '@playwright/test';\n\ntest('Successful Shirt Checkout', async ({ page }) => {\n  // Navigate to the page\n  await page.goto('https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_7hz2t19t5c_e&adgrpid=155259815513&hvpone=&hvptwo=&hvadid=674842289437&hvpos=&hvnetw=g&hvrand=13720526301031377898&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9062008&hvtargid=kwd-10573980&hydadcr=14453_2316415&gad_source=1');\n\n  // Fill input field\n  await page.locator('#twotabsearchtextbox').fill('shirt');\n\n  // Click on element\n  await page.locator('[aria-label='Search']').click();\n\n  // Click on element\n  await page.locator('.s-image').click();\n\n  // Click on element\n  await page.locator('#add-to-cart-button').click();\n\n  // Click on element\n  await page.locator('#nav-cart').click();\n\n  // Click on element\n  await page.locator('Proceed to checkout button').click();\n\n  // Verify element\n  await expect(page.locator('Order Summary')).toBeVisible();\n});\n"
+  }
+}

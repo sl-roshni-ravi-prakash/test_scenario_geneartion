@@ -1,0 +1,48 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Verify page load and content",
+      "description": "This scenario checks if the target URL loads correctly and displays expected HTML content.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the HTML page"
+        },
+        {
+          "action": "expect",
+          "target": "html",
+          "data": null,
+          "description": "Verify that the HTML element is present (page loaded)"
+        },
+        {
+          "action": "expect",
+          "target": "body",
+          "data": null,
+          "description": "Verify that the body element is present (page loaded)"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Check for specific text content",
+      "description": "This scenario checks for the presence of specific text within the loaded HTML.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://httpbin.org/html",
+          "data": null,
+          "description": "Navigate to the HTML page"
+        },
+        {
+          "action": "expect",
+          "target": "p:contains('This is a test page.')",
+          "data": null,
+          "description": "Verify that the text 'This is a test page.' is present"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Successful Login",
+      "description": "Verify a successful login with valid credentials.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the login page"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='username']",
+          "data": "testuser",
+          "description": "Enter valid username"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "data": "testpass",
+          "description": "Enter valid password"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click the login button"
+        },
+        {
+          "action": "expect",
+          "target": ".welcome-message",
+          "data": null,
+          "description": "Verify welcome message is displayed after successful login"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "name": "Invalid Password",
+      "description": "Verify error message is displayed with an incorrect password.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the login page"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='username']",
+          "data": "testuser",
+          "description": "Enter valid username"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "data": "wrongpassword",
+          "description": "Enter invalid password"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click the login button"
+        },
+        {
+          "action": "expect",
+          "target": ".error-message",
+          "data": "Incorrect password",
+          "description": "Verify error message 'Incorrect password' is displayed"
+        }
+      ]
+    },
+    {
+      "id": "scenario_3",
+      "name": "Empty Username",
+      "description": "Verify error handling when username field is left empty.",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "https://example.com",
+          "data": null,
+          "description": "Navigate to the login page"
+        },
+        {
+          "action": "fill",
+          "target": "input[name='password']",
+          "data": "testpass",
+          "description": "Enter valid password"
+        },
+        {
+          "action": "click",
+          "target": "button[type='submit']",
+          "data": null,
+          "description": "Click the login button"
+        },
+        {
+          "action": "expect",
+          "target": ".error-message",
+          "data": "Username is required",
+          "description": "Verify error message 'Username is required' is displayed"
+        }
+      ]
+    }
+  ]
+}
